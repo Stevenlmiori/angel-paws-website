@@ -8,13 +8,34 @@ function sanityAssetSize(value: unknown): { width: number; height: number } | nu
   if (!value || typeof value !== "object") {
     return null;
   }
-  const asset = (value as { asset?: { _ref?: string; _id?: string } }).asset;
+  const image = value as {
+    width?: unknown;
+    height?: unknown;
+    asset?: { _ref?: string; _id?: string };
+  };
+  if (
+    typeof image.width === "number" &&
+    typeof image.height === "number" &&
+    image.width > 0 &&
+    image.height > 0
+  ) {
+    return { width: image.width, height: image.height };
+  }
+  const asset = image.asset;
   const ref = asset?._ref || asset?._id || "";
   const match = ref.match(/-(\d+)x(\d+)(?:-|$)/);
   if (!match) {
     return null;
   }
   return { width: Number(match[1]), height: Number(match[2]) };
+}
+
+function localImageUrl(value: unknown): string | null {
+  if (!value || typeof value !== "object") {
+    return null;
+  }
+  const url = (value as { url?: unknown }).url;
+  return typeof url === "string" && url.startsWith("/") ? url : null;
 }
 
 const components: PortableTextComponents = {
@@ -26,9 +47,9 @@ const components: PortableTextComponents = {
           : "Story image";
       const size = sanityAssetSize(value);
       const isDocument = Boolean(size && size.height > size.width);
-      const src = safeSanityImageUrl(value, (b) =>
-        b.width(isDocument ? 1600 : 1200),
-      );
+      const src =
+        localImageUrl(value) ??
+        safeSanityImageUrl(value, (b) => b.width(isDocument ? 1600 : 1200));
       if (!src) {
         return null;
       }

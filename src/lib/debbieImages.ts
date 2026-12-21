@@ -17,7 +17,7 @@ export const DEBBIE_IMG = {
   coveyHurting: "/img/debbie/14-covey-hurting.jpg",
   angelSaying: "/img/debbie/15-angel-saying.jpg",
   khaki: "/img/debbie/16-khaki.jpg",
-  drMcGown: "/img/debbie/17-dr-mcgown.jpg",
+  drMcGown: "/img/debbie/dr-mcgown-five-pups.jpg",
   christinaGooger: "/img/testimonials/christina-googer.jpg",
   stacha: "/img/testimonials/adria-stacha-lexie-sam.jpg",
   brookdale: "/img/testimonials/ihuoma-brookdale.jpg",

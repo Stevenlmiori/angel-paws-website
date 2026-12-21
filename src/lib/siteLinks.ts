@@ -11,6 +11,13 @@ export const ANGEL_PAWS_INSTAGRAM_URL =
 /** Primary inbox for general contact and visit follow-up. */
 export const CONTACT_EMAIL = "angelpawshouston@gmail.com";
 
+/**
+ * Zelle tag decoded from Debbie’s December 2026 QR.
+ * Banks show the recipient as ANGELS PAWS PET THERAPY.
+ */
+export const ZELLE_TAG = "angelpaws";
+export const ZELLE_RECIPIENT_NAME = "ANGELS PAWS PET THERAPY";
+
 /** @deprecated Use CONTACT_EMAIL */
 export const VISITATION_REQUEST_EMAIL = CONTACT_EMAIL;
 

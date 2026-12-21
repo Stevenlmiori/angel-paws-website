@@ -11,6 +11,7 @@ import { DEFAULT_OG_IMAGE, pageMetadata } from "@/lib/seo";
 import { isExcludedSeedStorySlug } from "@/lib/stories/excludedSeedStories";
 import { getLocalStoryBySlug } from "@/lib/stories/localStories";
 import { normalizeStoryPublishedAt } from "@/lib/stories/storyDateOverrides";
+import { applyStoryImageOverrides } from "@/lib/stories/storyImageOverrides";
 import { PortableBody } from "@/components/stories/PortableBody";
 import { Section } from "@/components/ui/Section";
 
@@ -46,7 +47,7 @@ async function getPublishedStory(slug: string): Promise<StoryDetail | null> {
   }
 
   const story = sanityStory ?? getLocalStoryBySlug(slug);
-  return story ? normalizeStoryPublishedAt(story) : null;
+  return story ? applyStoryImageOverrides(normalizeStoryPublishedAt(story)) : null;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
